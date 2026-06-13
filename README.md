@@ -52,31 +52,10 @@ Project-local extensions load only after the project is trusted.
 
 ## Batch Tools
 
-`batch_tools` accepts a list of tool calls and executes them sequentially:
+`batch_tools` groups multiple built-in Pi tool operations into one tool call to reduce round trips,
+token usage, and cost.
 
-```json
-{
-  "calls": [
-    { "tool": "ls", "input": { "path": ".", "limit": 20 } },
-    { "tool": "read", "input": { "path": "package.json" } },
-    { "tool": "grep", "input": { "pattern": "TODO", "path": "src" } }
-  ]
-}
-```
-
-Supported built-in tools:
-
-- `read`
-- `bash`
-- `edit`
-- `write`
-- `grep`
-- `find`
-- `ls`
-
-The extension only invokes built-in tools available in the current session. It does not execute custom tools registered by other extensions, because Pi's public extension API currently exposes custom tool metadata but not a generic "execute another tool" function.
-
-For measured results, see [Batch Tools Benchmark](./docs/benchmarks/batch-tools.md).
+For details and benchmark results, see [Batch Tools Benchmark](./docs/benchmarks/batch-tools.md).
 
 ## License
 
