@@ -19,6 +19,7 @@ const BATCH_TOOL_NAME = "batch_tools";
 const SUPPORTED_TOOLS = ["read", "bash", "edit", "write", "grep", "find", "ls"] as const;
 
 type SupportedToolName = (typeof SUPPORTED_TOOLS)[number];
+// biome-ignore lint/suspicious/noExplicitAny: Built-in tool definitions use different parameter schemas.
 type SupportedToolDefinitions = Record<SupportedToolName, ToolDefinition<any, any>>;
 
 const batchToolsSchema = Type.Object({
@@ -76,7 +77,9 @@ function formatResults(
 	results: Array<{ index: number; tool: string; ok: boolean; output?: string; error?: string }>,
 ): string {
 	const okCount = results.filter((result) => result.ok).length;
-	const lines = [`Batch results: ${results.length} calls, ${okCount} ok, ${results.length - okCount} error`];
+	const lines = [
+		`Batch results: ${results.length} calls, ${okCount} ok, ${results.length - okCount} error`,
+	];
 
 	for (const result of results) {
 		lines.push("");
@@ -143,7 +146,9 @@ export default function batchToolsExtension(pi: ExtensionAPI) {
 				}
 
 				const definition = definitions[call.tool];
-				const input = definition.prepareArguments ? definition.prepareArguments(call.input) : call.input;
+				const input = definition.prepareArguments
+					? definition.prepareArguments(call.input)
+					: call.input;
 
 				try {
 					const result = await definition.execute(
