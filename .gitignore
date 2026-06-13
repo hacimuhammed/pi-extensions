@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+*.log
+*.tsbuildinfo
+
+# Local Pi runtime data should never be committed.
+.pi/
+sessions/
+auth.json
+models.json
+settings.json
+
+# OS/editor noise.
+.DS_Store
+Thumbs.db
+.vscode/
